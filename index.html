@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes And To Do List</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Outfit:wght@500;700;900&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        [data-theme="dark"] { background-color: #0f172a; }
+        [data-theme="light"] { background-color: #f8fafc; }
+    </style>
+</head>
+<body class="min-h-screen selection:bg-indigo-500/30">
+
+    <nav class="sticky top-0 z-50 border-b border-white/10 px-6 py-4 backdrop-blur-lg transition-colors duration-300">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            
+            <h1 class="text-2xl font-black italic tracking-tighter text-indigo-400 drop-shadow-sm">
+            NOTES & TO DO LIST
+            </h1>
+            
+            <div class="flex bg-white/10 p-1 rounded-xl border border-white/10 backdrop-blur-md">
+                <button onclick="app.switchTab('notes')" id="btn-notes" 
+                    class="px-6 py-2 rounded-lg font-bold transition-all bg-white shadow-sm text-indigo-600">
+                    Notes
+                </button>
+                <button onclick="app.switchTab('tasks')" id="btn-tasks" 
+                    class="px-6 py-2 rounded-lg font-bold transition-all text-slate-400 hover:text-white">
+                    To Do List
+                </button>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <button id="theme-toggle" onclick="app.toggleTheme()" 
+                    class="w-10 h-10 rounded-full bg-white/10 hover:bg-indigo-500/20 flex items-center justify-center transition-all border border-white/10 text-xl shadow-inner active:scale-90">
+                    🌙
+                </button>
+                
+                <div class="flex gap-4 text-[10px] font-black uppercase tracking-widest text-slate-500">
+                    <div>Notes: <span id="count-notes" class="text-indigo-400 text-sm">0</span></div>
+                    <div>Tasks: <span id="count-tasks" class="text-indigo-400 text-sm">0</span></div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto p-6 lg:p-12">
+        
+        <header class="mb-12 max-w-3xl mx-auto">
+            <div class="bg-white/5 rounded-2xl shadow-2xl flex items-center p-2 border border-white/10 focus-within:border-indigo-500/50 transition-all duration-300 group">
+                <input type="text" id="mainInput" placeholder="Capture a thought or a task..." 
+                    class="flex-1 px-6 py-4 text-lg outline-none bg-transparent placeholder:text-slate-500">
+                <button id="addBtn" 
+                    class="bg-indigo-600 hover:bg-indigo-500 text-white px-8 py-4 rounded-xl font-bold transition-all active:scale-95 shadow-lg shadow-indigo-500/20 group-hover:px-10">
+                    Add
+                </button>
+            </div>
+        </header>
+
+        <div id="view-notes" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            </div>
+
+        <div id="view-tasks" class="hidden max-w-2xl mx-auto space-y-6">
+            <div class="flex justify-between items-center border-b border-white/10 pb-4">
+                <h2 class="text-2xl font-black tracking-tight">Priority Roadmap</h2>
+                <button onclick="app.clearCompleted()" 
+                    class="text-xs font-bold text-rose-400 hover:text-rose-300 hover:underline transition-colors">
+                    Clear Completed
+                </button>
+            </div>
+            
+            <div id="task-container" class="space-y-3">
+                </div>
+            
+            <p class="text-center text-slate-500 text-sm italic pt-4">
+                Tip: Press 'Enter' to quickly add a new task.
+            </p>
+        </div>
+        
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

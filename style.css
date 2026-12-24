@@ -1,0 +1,71 @@
+:root {
+    --bg: #0f172a;
+    --nav-bg: rgba(15, 23, 42, 0.8);
+    --text-main: #f1f5f9;
+    --border: rgba(255, 255, 255, 0.1);
+    --card-bg: rgba(255, 255, 255, 0.05);
+
+
+    --note-amber: #78350f;
+    --note-blue: #1e3a8a;
+    --note-emerald: #064e3b;
+    --note-rose: #881337;
+    --note-purple: #581c87;
+    --note-text: #fef3c7;
+}
+
+[data-theme="light"] {
+
+    --bg: #f8fafc;
+    --nav-bg: rgba(255, 255, 255, 0.8);
+    --text-main: #1e293b;
+    --border: rgba(0, 0, 0, 0.1);
+    --card-bg: #ffffff;
+
+    --note-amber: #fef3c7;
+    --note-blue: #dbeafe;
+    --note-emerald: #d1fae5;
+    --note-rose: #ffe4e6;
+    --note-purple: #f3e8ff;
+    --note-text: #1e293b;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text-main);
+    min-height: 100vh;
+    transition: background-color 0.4s ease, color 0.4s ease;
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.1) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(168, 85, 247, 0.1) 0px, transparent 50%);
+}
+
+.note-card {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid var(--border);
+}
+
+.note-card:hover {
+    transform: scale(1.05) rotate(0deg) !important;
+    z-index: 10;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.task-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+    transition: 0.3s ease;
+}
+
+#mainInput {
+    color: var(--text-main);
+}
+
+@keyframes springUp {
+    0% { opacity: 0; transform: translateY(30px) scale(0.9); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-in {
+    animation: springUp 0.5s ease forwards;
+}
